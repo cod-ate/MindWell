@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - AI Mental Health Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & body */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #e0f7fa, #f0f4f8); color: #333; }
+
+        /* Header / Hero */
+        header {
+            text-align: center;
+            padding: 80px 20px 60px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: #0077b6;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            margin: 10px 15px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .signup-btn {
+            background: #00b4d8;
+            color: white;
+        }
+
+        .signup-btn:hover { background: #0096c7; transform: translateY(-3px); }
+
+        .signin-btn {
+            background: white;
+            color: #0077b6;
+            border: 2px solid #0077b6;
+        }
+
+        .signin-btn:hover { background: #0077b6; color: white; transform: translateY(-3px); }
+
+        .hero-image {
+            margin-top: 40px;
+            max-width: 450px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 20px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-card img {
+            width: 60px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #0077b6;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            background-color: #e0f7fa;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .features { flex-direction: column; align-items: center; }
+        }
+
+        #contact_us{
+            margin-bottom: 7px;
+        }
+    </style>
+</head>
+<body>
+<!-- Hero Section -->
+<header>
+    <h1>MindWell</h1>
+    <p>Your AI-powered companion for mental health reflection, journaling, and emotional well-being. Track moods, gain insights, and improve your mental wellness every day.</p>
+    <div class="hero-buttons">
+        <a href="regPage" class="signup-btn">Sign Up</a>
+        <a href="loginPage" class="signin-btn">Sign In</a>
+    </div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Mental Health Illustration" class="hero-image">
+</header>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Journal Icon">
+        <h3>Daily Journaling</h3>
+        <p>Reflect on your emotions and thoughts with guided prompts. Save entries securely and review your progress over time.</p>
+    </div>
+    <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4762/4762814.png" alt="AI Icon">
+        <h3>AI Reflection</h3>
+        <p>Get personalized AI insights on your mood, detect patterns, and discover actionable ways to improve your mental health.</p>
+    </div>
+    <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Mood Tracking Icon">
+        <h3>Mood Tracking</h3>
+        <p>Visualize your emotional trends and understand your mental well-being. Make proactive choices for a balanced life.</p>
+    </div>
+</section>
+
+<footer>
+    <!-- Clickable Email Link -->
+    <p id="contact_us">
+        Contact us:
+        <a href="mailto:mathurutsav04@gmail.com" style="color:#0077b6; text-decoration:none; font-weight:600;">
+            mathurutsav04@gmail.com
+        </a>
+    </p>
+    &copy; 2026 MindWell. All rights reserved. | Designed for mental wellness
+</footer>
+</body>
+</html>
+

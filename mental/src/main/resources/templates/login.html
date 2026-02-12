@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MindWell</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("loginPageBg.png") no-repeat center center / cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 🔮 Glass-style login box */
+        form {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+
+            /* soft tinted glass */
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            padding: 30px 35px;
+            border-radius: 22px;
+
+            width: 400px;
+            max-width: 90%;
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #033f5f;
+            margin-bottom: 20px;
+            font-weight: 750;
+            font-size: 30px;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        input {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.2);
+
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+            height: 45px;
+
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        input::placeholder {
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        input:focus {
+            border-color: #0077b6;
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        button {
+            padding: 15px;
+            background-color: #00b4d8;
+            color: white;
+
+            border: none;
+            border-radius: 50px;
+
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #0096c7;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            text-align: center;
+            color: #b91c1c;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .register-link {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #1f2937;
+        }
+
+        .register-link a {
+            color: #033f5f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<form th:action="@{/loginForm}" th:object="${user}" method="post">
+
+    <h2>User Login</h2>
+
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+
+    <label>Email:</label>
+    <input type="email"
+           th:field="*{email}"
+           placeholder="Enter your email"
+           required>
+
+    <label>Password:</label>
+    <div style="position: relative; width: 100%;">
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Enter your password"
+               required
+               id="loginPassword"
+               style="padding-right: 40px; width: 100%; height: 45px; border-radius: 10px; box-sizing: border-box;">
+
+            <span onclick="toggleLoginPassword()"
+              style="position: absolute; right: 12px; top: 35%; transform: translateY(-50%); cursor: pointer; color: #0077b6; font-size: 18px; user-select: none;">
+                👁️
+            </span>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <div class="register-link">
+        Don’t have an account?
+        <a href="regPage">Register here</a>
+    </div>
+
+</form>
+</body>
+<script>
+    function toggleLoginPassword() {
+        const passField = document.getElementById('loginPassword');
+        passField.type = passField.type === 'password' ? 'text' : 'password';
+    }
+</script>
+</html>
+
+

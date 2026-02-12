@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f7ff;
+            color: #2c2c2c;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #3b3b6d;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #6b5cff;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: rgba(107, 92, 255, 0.08);
+        }
+
+        .no-history {
+            text-align: center;
+            font-size: 18px;
+            color: #6b5cff;
+            padding: 20px 0;
+        }
+
+        .btn-dashboard {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #6b5cff, #8f84ff);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: 0.2s ease;
+        }
+
+        .btn-dashboard:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(107, 92, 255, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Your AI Reflections History</h2>
+
+    <!-- No history message -->
+    <div th:if="${historyIs.isEmpty()}" class="no-history">
+        <p>No history available</p>
+    </div>
+
+    <!-- History table -->
+    <div th:if="${!historyIs.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th>Emotion</th>
+                <th>Reflection</th>
+                <th>Created Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${historyIs}">
+                <td th:text="${h.emotion}"></td>
+                <td th:text="${h.reflection}"></td>
+                <td th:text="${#temporals.format(h.createdAt, 'dd MMM yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="dashPage" class="btn-dashboard">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

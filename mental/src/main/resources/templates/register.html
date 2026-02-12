@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MindWell</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: lavender; /* full-page lavender background */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+body{
+    background: url('regPageBg.png') no-repeat center center;
+    opacity: 5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: white;
+    padding: 30px 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    z-index: 1;
+    width: 400px;
+    max-width: 90%;
+}
+
+
+label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+input {
+    padding: 12px 15px;
+    margin-bottom: 15px; /* was 20px */
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+    height: 45px; /* slightly shorter */
+    box-sizing: border-box;
+}
+
+
+input:focus {
+    border-color: #0077b6;
+    outline: none;
+}
+
+button {
+    padding: 15px;
+    background-color: #00b4d8;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #0096c7;
+    transform: translateY(-2px);
+}
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    z-index: 1;
+}
+
+.login-link a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+    font-weight: bold;
+}
+        .error {
+            text-align: center;
+            color: #b91c1c;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="signup-container">
+
+    <form th:action="@{/regForm}" th:object="${user}" method="post">
+        <h2 style="text-align: center; color: #0077b6; margin-bottom: 20px;">
+            Create an Account
+        </h2>
+        <p th:if="${error}" th:text="${error}" class="error"></p>
+
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" placeholder="Enter your name" required>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" placeholder="Enter your email" required>
+
+        <label>Password:</label>
+        <div style="position: relative; width: 100%;">
+            <input type="password" th:field="*{password}" placeholder="Create a password"
+                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                   title="Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
+                   required
+                   id="passwordField"
+                   style="padding-right: 40px; width: 100%; height: 45px; border-radius: 10px; box-sizing: border-box;">
+
+            <span onclick="togglePassword()"
+                  style="position: absolute; right: 12px; top: 38%; transform: translateY(-50%); cursor: pointer; color: #0077b6; font-size: 18px;">
+                    👁️
+            </span>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <div class="login-link">
+            Already have an account? <a href="loginPage">Login here</a>
+        </div>
+    </form>
+</div>
+</body>
+<script>
+    function togglePassword() {
+        const passField = document.getElementById('passwordField');
+        passField.type = passField.type === 'password' ? 'text' : 'password';
+    }
+</script>
+</html>
